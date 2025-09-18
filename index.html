@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Noor International - Result Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo-section">
+                <img src="logo.jpg" alt="Al-Noor International Logo" class="logo-image" style="width: 60px; height: 60px; object-fit: contain; border-radius: 50%; border: 3px solid #f2b632;">
+            </div>
+            <div class="header-title">
+                <h1>AL-NOOR INTERNATIONAL</h1>
+                <h2>RESULT SHEET</h2>
+            </div>
+        </header>
+
+        <!-- Session Details Form -->
+        <div class="session-form">
+            <h3>Session Details</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="session">Session:</label>
+                    <input type="text" id="session" placeholder="2024-2025" value="2024-2025">
+                </div>
+                <div class="form-group">
+                    <label for="para">Para Number:</label>
+                    <input type="text" id="para" placeholder="10" value="10">
+                </div>
+                <div class="form-group">
+                    <label for="totalMarks">Total Marks:</label>
+                    <select id="totalMarks">
+                        <option value="50" selected>Out of 50</option>
+                        <option value="100">Out of 100</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="groupIncharge">Group In-charge:</label>
+                    <input type="text" id="groupIncharge" placeholder="Enter name">
+                </div>
+                <div class="form-group">
+                    <label for="coordinator">Coordinator:</label>
+                    <input type="text" id="coordinator" placeholder="Enter name">
+                </div>
+                <div class="form-group">
+                    <label for="date">Date:</label>
+                    <input type="date" id="date">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bismillah Section -->
+        <div class="bismillah-section">
+            <div class="bismillah-text" style="font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Times New Roman', serif; direction: rtl; font-size: 32px; font-weight: bold; color: #004aad; margin-bottom: 8px; line-height: 1.4;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="bismillah-english" style="font-size: 16px; color: #666; font-style: italic; font-family: 'Times New Roman', serif;">In the name of Allah, the Most Gracious, the Most Merciful</div>
+        </div>
+
+        <!-- Student Data Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <h3>Student Results</h3>
+                <button id="addStudent" class="btn btn-primary">+ Add Student</button>
+            </div>
+            
+            <div class="table-wrapper">
+                <table id="resultTable" class="result-table">
+                    <thead>
+                        <tr>
+                            <th>Sr. No</th>
+                            <th>Student Name</th>
+                            <th>Quran Translation<br><span class="marks">(10)</span></th>
+                            <th>Root Words<br><span class="marks">(5)</span></th>
+                            <th>Tafseer<br><span class="marks">(10)</span></th>
+                            <th>Q/A<br><span class="marks">(15)</span></th>
+                            <th>Participation<br><span class="marks">(5)</span></th>
+                            <th>Attendance<br><span class="marks">(5)</span></th>
+                            <th>Total<br><span class="marks" id="totalMarksDisplay">(50)</span></th>
+                            <th>%</th>
+                            <th>Rank</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentRows">
+                        <!-- Student rows will be added dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary-section">
+            <div class="summary-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Students:</span>
+                    <span id="totalStudents" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Highest Score:</span>
+                    <span id="highestScore" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Average Score:</span>
+                    <span id="averageScore" class="stat-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PDF Template Selection -->
+        <div class="template-selection">
+            <h3>PDF Template</h3>
+            <div class="template-options">
+                <label class="template-option">
+                    <input type="radio" name="pdfTemplate" value="clean" checked>
+                    <div class="template-preview clean">
+                        <div class="preview-header">Template 1: Clean Official</div>
+                        <div class="preview-desc">Clean white background, professional look</div>
+                        <div class="preview-sample">Simple, clean design</div>
+                    </div>
+                </label>
+                <label class="template-option">
+                    <input type="radio" name="pdfTemplate" value="patterned">
+                    <div class="template-preview patterned">
+                        <div class="preview-header">Template 2: Floral Pattern</div>
+                        <div class="preview-desc">White background with golden flower patterns</div>
+                        <div class="preview-sample">Elegant certificate style</div>
+                    </div>
+                </label>
+                <label class="template-option">
+                    <input type="radio" name="pdfTemplate" value="modern">
+                    <div class="template-preview modern">
+                        <div class="preview-header">Template 3: Modern Gradient</div>
+                        <div class="preview-desc">Gradient backgrounds, contemporary design</div>
+                        <div class="preview-sample">Modern, stylish look</div>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="previewMode" class="btn btn-primary">Preview Mode</button>
+            <button id="generatePDF" class="btn btn-success">Generate PDF</button>
+            <button id="clearAll" class="btn btn-warning">Clear All</button>
+            <button id="addSampleData" class="btn btn-info">Add Sample Data</button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p><strong>Group In-charge:</strong> <span id="footerGroupIncharge">-</span></p>
+                </div>
+                <div class="footer-right">
+                    <p><strong>Coordinator:</strong> <span id="footerCoordinator">-</span></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
